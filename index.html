@@ -1,112 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Card</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Preview Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      font-family: "Figtree", sans-serif;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #111111;
+      background-color: #f4d04e;
+    }
 
+    .card {
+      width: 100%;
+      max-width: 384px;
+      padding: 24px;
+      background-color: #ffffff;
+      border: 1px solid #111111;
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 #111111;
+    }
 
+    .card-image {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
 
+    .category {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background-color: #f4d04e;
+      border-radius: 4px;
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    .date {
+      margin: 12px 0;
+      font-size: 14px;
+    }
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #D5E1F0;
-            font-family: 'Outfit', sans-serif;
-            padding: 24px;
-        }
+    .title {
+      font-size: 24px;
+      font-weight: 800;
+      transition: color 0.3s ease;
+    }
 
-        .card {
-            width: 320px;
-            max-width: 100%;
-            padding: 16px;
-            background-color: white;
-            border-radius: 20px;
-            text-align: center;
-        }
+    /* Judul menjadi kuning saat card di-hover */
+    .card:hover .title {
+      color: #f4d04e;
+    }
 
-        .qr {
-            width: 100%;
-            height: 288px;
-            background-color: #3280F5;
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    .description {
+      margin: 12px 0 24px;
+      font-size: 16px;
+      color: #6b6b6b;
+    }
 
-        .qr img {
-            width: 160px;
-            height: 160px;
-        }
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
 
-        h2 {
-            margin: 24px 0 16px;
-            font-size: 21px;
-            color: #1F2E43;
-        }
+    .author img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
 
-        p {
-            font-size: 15px;
-            color: #7D858E;
-            line-height: 1.4;
-            margin-bottom: 24px;
-        }
+    /* Mobile */
+    @media (max-width: 480px) {
+      .card {
+        max-width: 327px;
+      }
 
-        @media (max-width: 480px) {
-            body {
-                padding: 24px;
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-                align-items: center;
+      .category,
+      .date {
+        font-size: 12px;
+      }
 
-            }
+      .title {
+        font-size: 20px;
+      }
 
-            .card {
-                width: 100%;
-                max-width: 320px;
-            }
-
-            .qr {
-                height: auto;
-                aspect-ratio: 1 / 1;
-            }
-        }
-    </style>
+      .description {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-    <div class="card">
-
-        <div class="qr">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://www.frontendmentor.io/"
-                alt="QR Code">
-        </div>
-
-        <h2>Improve your front-end skills by building projects</h2>
-
-        <p>
-            Scan the QR code to visit Frontend Mentor and take your coding skills to the next level
-        </p>
-
+  <main class="card">
+    <img class="card-image" src="assets/illustration-article.svg" alt="">
+    <span class="category">Learning</span>
+    <p class="date">Published 21 Dec 2023</p>
+    <h1 class="title">HTML &amp; CSS foundations</h1>
+    <p class="description">
+      These languages are the backbone of every website, defining structure, content, and presentation.
+    </p>
+    <div class="author">
+      <img src="assets/image-avatar.webp" alt="">
+      <span>Greg Hooper</span>
     </div>
-    
-    
-
+  </main>
 </body>
-
 </html>
